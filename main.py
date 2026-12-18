@@ -88,10 +88,10 @@ def validate(data):
 #         duration = time.perf_counter() - start
 #         results.append(duration)
 #         if arr != sorted(data):
-#             raise ValueError(f"ОШИБКА: сортировка {fn.__name__} не работает корректно")
+#             print(f"{fn.__name__}: ERROR {i}")
     
 #     mid_duration = sum(results) / len(results)
-#     return min(results), mid_duration
+#     return [f"{fn.__name__}: ", f"{min(results):.6f}", f"{mid_duration:.6f}"]
 
 
 # 2
@@ -150,11 +150,11 @@ def print_list(values):
 #         print(e, file=sys.stderr)
 #         sys.exit(1)
     
-#     min_quick, avg_quick = measure(quick_sort, values, r)
-#     min_heap, avg_heap = measure(heap_sort, values, r)
+#     quick_results = measure(quick_sort, values, r)
+#     heap_results = measure(heap_sort, values, r)
 #     print_list(sorted(values))
-#     print(f"{min_quick:.6f}, {avg_quick:.6f}")
-#     print(f"{min_heap:.6f}, {avg_heap:.6f}")
+#     print_list(quick_results)
+#     print_list(heap_results)
 #     return sys.exit(0)
 
 
